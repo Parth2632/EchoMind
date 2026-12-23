@@ -2,7 +2,8 @@
 
 **Audio File Tested:** `Recording.m4a` (~6 minutes)  
 **Ground Truth Script:** `downloads/testing.txt`  
-**Overall Accuracy Score:** **87.5% (A-)**
+**Overall Score:** **70/80** (8 questions, each scored out of 10 by hand)  
+**Scope:** One scripted recording and a single time-based question. Treat this as a sanity check, not a benchmark.
 
 ---
 
@@ -44,6 +45,6 @@
 ---
 
 ### Key Takeaways
-1. **The RAG time-slicer works perfectly.** It correctly identified the exact timestamp boundaries and the topics surrounding them, bypassing the limitations of dense retrieval.
+1. **The time-slicer worked on the one time-based question tested.** It identified the exact timestamp boundaries and the topics surrounding them, bypassing the limitations of dense retrieval.
 2. **Whisper Transcription is the primary bottleneck.** The LLM missed zero information that it was explicitly given, but Whisper occasionally misheard words (e.g., "Karan" -> "Current", "Nexus Corp" -> "Nexus Cup", "June 20th" -> "June 28th"). 
 3. **Synthesis is excellent.** The LLM flawlessly grouped disjointed facts across the transcript into organized lists.

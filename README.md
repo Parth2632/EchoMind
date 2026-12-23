@@ -52,14 +52,14 @@ Features a stunning **glassmorphism** design with custom CSS, providing a premiu
 ## 🚀 Our Optimization & Experimentation Journey
 
 1. **Terminal to Web UI (and back):** We initially built a terminal CLI. Realizing that insights needed a visual dashboard, we migrated to **Streamlit**, redesigning the UI with a custom sleek, dark-mode glassmorphism interface. We ultimately preserved the CLI (`main.py`) for headless execution.
-2. **The 54-minute to 2-minute Transcription Jump:** Our initial pipeline used standard `whisper` and `pydub`, taking 54 minutes for a 22-minute video. Switching to `faster-whisper` (int8) and native audio streaming dropped this to ~2 minutes.
+2. **The 54-minute to 2-minute Transcription Jump:** Our initial pipeline used standard `whisper` and `pydub`, taking 54 minutes for a 22-minute video with `large-v2`. Switching to `faster-whisper` (int8), the much smaller `tiny` model and native audio streaming dropped this to ~2 minutes. The model change accounts for part of that gain and costs some transcription accuracy.
 3. **Whisper Tradeoffs (Base vs. Tiny):** We experimented with `base` vs `tiny` models. We found that `tiny` with `int8` quantization offered the perfect sweet spot for consumer GPUs: blazing fast processing with accuracy that was still sufficient for the LLM to understand the core context.
 4. **Offline LLM Experimentation (Mistral vs. Llama 3):** To make the app fully local, we tested models via Ollama. We found that **Llama 3 (8B)** was significantly faster and more reliable at adhering to structured JSON-like extraction prompts than Mistral.
 5. **Fixing the "Timestamp Wipe":** We discovered the LLM was completely blind to time. We explicitly injected `[MM:SS]` formatting natively into both the YouTube API fetcher and the Whisper fallback, instantly allowing the LLM to answer queries like "What was said at the 1:01 mark?".
 6. **Combating Cultural Hallucinations:** When testing a Hindi video, the AI mistakenly thought a cultural greeting was a person's name. By explicitly forcing the LLM to use the YouTube metadata (Title, Description) as context, we eliminated this hallucination entirely.
 7. **Solving the "Chronological RAG" Problem:** Semantic search (dense vector retrieval) is notoriously bad at temporal queries (e.g., "what happened at 2 minutes?") because numbers lack strict semantic correlation. We implemented a dynamic regex-based "time-slicer" that intercepts chronological queries, bypasses the RAG database entirely, and extracts a dynamic reading window (±30s to ±120s based on total video length) directly from the raw transcript.
    
-   Rigorous evaluation verified our custom time-slicer boosted chronological extraction to a perfect 10/10 while the overall system maintained an 87.5% semantic accuracy score (graded via manual scoring against the ground-truth hidden script).
+   In a small manual evaluation (8 questions on one ~6-minute scripted recording, scored by hand against the script), the system scored 70/80. Only one of those questions was time-based, so this is a sanity check rather than a benchmark. See [EVALUATION_REPORT.md](EVALUATION_REPORT.md).
 
 ---
 
@@ -70,7 +70,7 @@ Features a stunning **glassmorphism** design with custom CSS, providing a premiu
 | Standard OpenAI Whisper (`large-v2`) | ~ 54 minutes |
 | **Faster-Whisper (`tiny`, INT8)** | **~ 2 minutes** |
 
-*(Note: Of the final 2 minutes, the actual GPU transcription takes barely 60 seconds; the remainder is generation time for the Llama 3 summaries and insights.)*
+*(Note: The two rows use different model sizes (`large-v2` vs `tiny`), so this compares the two pipelines, not the two libraries. Of the final 2 minutes, the actual GPU transcription takes barely 60 seconds; the remainder is generation time for the Llama 3 summaries and insights.)*
 
 Benchmarks recorded on:
 - **Nvidia A2000 GPU**
