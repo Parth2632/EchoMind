@@ -12,16 +12,17 @@ def get_time_in_seconds(mm, ss):
     return int(mm) * 60 + int(ss)
 
 def extract_time_window(query: str, transcript: str):
-    # Look for "X minute(s)", "X-minute", or "X min"
-    match = re.search(r'(\d+)[\s\-_]*(?:minute|min|m)', query.lower())
     target_seconds = None
+    # Check MM:SS first, otherwise "12:45 mark" would be read as "45 m"
+    match = re.search(r'\b(\d+):(\d{2})\b', query)
     if match:
-        target_seconds = int(match.group(1)) * 60
+        target_seconds = int(match.group(1)) * 60 + int(match.group(2))
     else:
-        # look for MM:SS
-        match = re.search(r'(\d+):(\d{2})', query)
+        # Then "X minute(s)", "X-minute", "X min(s)" or "Xm".
+        # The trailing \b stops "3 members" from matching as "3 m".
+        match = re.search(r'\b(\d+)[\s\-_]*(?:minutes?|mins?|m)\b', query.lower())
         if match:
-            target_seconds = int(match.group(1)) * 60 + int(match.group(2))
+            target_seconds = int(match.group(1)) * 60
             
     if target_seconds is None:
         return None
