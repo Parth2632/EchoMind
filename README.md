@@ -59,7 +59,7 @@ Features a stunning **glassmorphism** design with custom CSS, providing a premiu
 6. **Combating Cultural Hallucinations:** When testing a Hindi video, the AI mistakenly thought a cultural greeting was a person's name. By explicitly forcing the LLM to use the YouTube metadata (Title, Description) as context, we eliminated this hallucination entirely.
 7. **Solving the "Chronological RAG" Problem:** Semantic search (dense vector retrieval) is notoriously bad at temporal queries (e.g., "what happened at 2 minutes?") because numbers lack strict semantic correlation. We implemented a dynamic regex-based "time-slicer" that intercepts chronological queries, bypasses the RAG database entirely, and extracts a dynamic reading window (±30s to ±120s based on total video length) directly from the raw transcript.
    
-   In a small manual evaluation (8 questions on one ~6-minute scripted recording, scored by hand against the script), the system scored 70/80. Only one of those questions was time-based, so this is a sanity check rather than a benchmark. See [EVALUATION_REPORT.md](EVALUATION_REPORT.md).
+   In a small manual evaluation (8 questions on one ~6-minute scripted recording, scored by hand against the script), the system scored 70/80. Only one of those questions was time-based, so this is a sanity check rather than a benchmark. The test transcript was also short enough (under 25,000 characters) to go to the LLM whole, so these scores do not measure the retrieval (RAG) step. See [EVALUATION_REPORT.md](EVALUATION_REPORT.md).
 
 ---
 

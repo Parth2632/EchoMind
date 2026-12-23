@@ -3,7 +3,7 @@
 **Audio File Tested:** `Recording.m4a` (~6 minutes)  
 **Ground Truth Script:** `downloads/testing.txt`  
 **Overall Score:** **70/80** (8 questions, each scored out of 10 by hand)  
-**Scope:** One scripted recording and a single time-based question. Treat this as a sanity check, not a benchmark.
+**Scope:** One scripted recording and a single time-based question. Treat this as a sanity check, not a benchmark. The test transcript was also short enough (under 25,000 characters) to go to the LLM whole, so these scores do not measure the retrieval (RAG) step.
 
 ---
 
