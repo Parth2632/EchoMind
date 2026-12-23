@@ -106,8 +106,8 @@ utils/          # Helper utilities
 ## ⚡ Quick Start
 
 ```bash
-git clone <repo-url>
-cd <repo-name>
+git clone https://github.com/Parth2632/EchoMind.git
+cd EchoMind
 
 pip install -r requirements.txt
 

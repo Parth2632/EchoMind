@@ -1,13 +1,16 @@
-import sys
-import os
-import subprocess
+"""Run the evaluation questions against a recording.
 
-sys.path.append(r"C:\Users\parth\OneDrive\Desktop\video_agent")
+Usage: python evaluate_model.py path/to/recording.m4a
+"""
+import argparse
+import subprocess
 
 from core.transcriber import transcribe_audio
 from core.rag_engine import build_rag_chain
 
-media_path = r"C:\Users\parth\OneDrive\Desktop\Recording.m4a"
+parser = argparse.ArgumentParser(description="Run the EchoMind evaluation questions on a recording.")
+parser.add_argument("media_path", help="path to the audio or video file")
+media_path = parser.parse_args().media_path
 wav_path = media_path + ".wav"
 
 print("Converting to WAV...")
